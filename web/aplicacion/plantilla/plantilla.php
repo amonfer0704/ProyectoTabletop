@@ -26,8 +26,6 @@ function inicioCabecera(string $titulo)
         <!-- Always force latest IE rendering engine (even in intranet) & Chrome Frame
         Remove this if you use the .htaccess -->
             <meta http-equiv="X-UA-Compatible"  content="IE=edge,chrome=1">
-        <link rel="stylesheet" type="text/css" href="../../estilos/base.css">
-        <script src="../../js/main.js" defer></script>
         <title><?php echo $titulo ?></title>
         <meta name="description" content="">
         <meta name="author" content="Administrador">
@@ -39,6 +37,7 @@ function inicioCabecera(string $titulo)
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         
         <link rel="stylesheet" type="text/css" href="/estilos/base.css">
+        <script src="/js/main.js" defer></script>
 <?php
 }
 

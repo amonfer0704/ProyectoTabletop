@@ -26,12 +26,11 @@ if(!$acceso->hayUsuario()){
 /**
  * Se recoge el código de la partida de la url y se comprueba si es un número
  */
-$id=isset($_REQUEST["id"])?intval($_REQUEST["id"]):0;
+$id=isset($_REQUEST["id"])?$_REQUEST["id"]:0;
 if(!validaExpresion($id, "/^[0-9]+$/", "")){
     paginaError("La partida no es válida");
     exit;
 }
-$id=intval($id);
 
 /**
  * Se cargan los datos de la partida desde la base de datos
@@ -57,7 +56,7 @@ if($fila===null){
  */
 $datos=[
     "juego"=>$fila["juego"],
-    "luchar"=>$fila["luchar"],
+    "lugar"=>$fila["lugar"],
     "fecha"=>$fila["fecha"],
     "hora"=>$fila["hora"],
     "plazas"=>(string) $fila["plazas"],
@@ -85,10 +84,10 @@ if(isset($_POST["guardar"])){
         $errores["lugar"] = "El lugar no puede tener más de 50 caracteres";
     }
     $datos["fecha"] = isset($_POST["fecha"])?$_POST["fecha"]:"";
-    if($datos["fecha"]=== ""){
-        $errores["fecha"] = "La fecha es obligatoria";
+    if(!validaExpresion($datos["fecha"], "/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/", "")){
+        $errores["fecha"] = "La fecha no es válida";
     }
-    $datos["hora"]=isset($_POST["hora"])?$_POST($datos["hora"]):"";
+    $datos["hora"]=isset($_POST["hora"])?$_POST["hora"]:"";
     if(mb_strlen($datos["hora"]) === 5){
         $datos["hora"] = $datos["hora"] . ":00";
     }
@@ -147,12 +146,21 @@ function cuerpo(int $id, array $datos, array $errores): void
 {
     formulario($id, $datos, $errores);
 }
+
+/**
+ * Crea el formulario de la partida y muestra los errores de cada campo
+ *
+ * @param int $id Código de la partida
+ * @param array $datos Valores del formulario
+ * @param array $errores Errores de validación
+ * @return void
+ */
 function formulario(int $id, array $datos, array $errores): void{
     ?>
     <form action="/aplicacion/partidas/modificarPartida.php?id=<?php echo $id?>" method="POST">
         <label for="juego">Juego</label>
         <br>
-        <input type="text" id="juego" name="juego" value="<?php echo $datos["juego"] ?>"
+        <input type="text" id="juego" name="juego" value="<?php echo $datos["juego"] ?>">
         <?php 
         if(isset($errores["juego"])){
          echo "<div class='error'>" . $errores["juego"] . "</div>";
